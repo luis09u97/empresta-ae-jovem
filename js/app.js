@@ -17,6 +17,7 @@ import { ReturnController } from './controllers/ReturnController.js';
 import { HistoryService } from './services/HistoryService.js';
 import { HistoryController } from './controllers/HistoryController.js';
 import { EquipmentController } from './controllers/EquipmentController.js';
+import { RoomController } from './controllers/RoomController.js';
 
 class Application {
   constructor() {
@@ -37,6 +38,7 @@ class Application {
     this.returnController = new ReturnController({ state: this.state, loanService: this.loanService, equipmentService: this.equipmentService, teacherService: this.teacherService });
     this.historyController = new HistoryController({ state: this.state, loanService: this.loanService, teacherService: this.teacherService, roomService: this.roomService });
     this.equipmentController = new EquipmentController({ equipmentService: this.equipmentService, roomService: this.roomService });
+    this.roomController = new RoomController({ roomService: this.roomService, loanService: this.loanService });
     this.router = new Router((route, params) => this.render(route, params));
   }
 
@@ -53,7 +55,7 @@ class Application {
     }
     if (route === ROUTES.LOGIN) return this.state.navigate(ROUTES.DASHBOARD);
 
-    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController })[route] ?? null;
+    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController })[route] ?? null;
     const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,

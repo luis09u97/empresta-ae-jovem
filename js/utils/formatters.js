@@ -18,4 +18,5 @@ export const statusLabel = (status) => ({
   resolved: 'Resolvida',
   blocked: 'Bloqueado',
   enabled: 'Ativo',
+  unavailable: 'Indisponível',
 }[status] ?? status);
