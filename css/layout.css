@@ -14,6 +14,7 @@
 .nav-link[aria-current="page"]::before { content: ''; position: absolute; left: 0; width: .2rem; height: 1.35rem; background: #6fa0ff; border-radius: 0 .3rem .3rem 0; }
 .nav-link--logout { margin-top: .55rem; color: #f0a8b2; }
 .sidebar__footer { padding-top: .85rem; border-top: 1px solid rgba(255, 255, 255, .09); }
+.sidebar-role-switch { display: none; }
 .user-summary { display: flex; align-items: center; gap: .7rem; padding: .3rem .55rem .6rem; }
 .user-summary__text { min-width: 0; }
 .user-summary strong, .user-summary small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

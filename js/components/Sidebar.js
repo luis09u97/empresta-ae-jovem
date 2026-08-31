@@ -43,6 +43,13 @@ export const Sidebar = ({ user, activeRoute }) => {
         </ul>
       </nav>
       <div class="sidebar__footer">
+        <div class="sidebar-role-switch">
+          <span>Modo de demonstração</span>
+          <div class="segmented-control">
+            <button type="button" data-role="teacher" aria-pressed="${user.role === 'teacher'}">Professor</button>
+            <button type="button" data-role="admin" aria-pressed="${user.role === 'admin'}">Administrador</button>
+          </div>
+        </div>
         <div class="user-summary">
           <span class="avatar" aria-hidden="true">${user.name.split(' ').slice(0, 2).map((part) => part[0]).join('')}</span>
           <span class="user-summary__text"><strong>${escapeHtml(user.name)}</strong><small>${user.role === 'admin' ? 'Administrador' : 'Professor'}</small></span>

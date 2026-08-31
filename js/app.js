@@ -86,6 +86,16 @@ class Application {
 
   bindShell() {
     document.querySelectorAll('[data-route]').forEach((element) => element.addEventListener('click', () => this.state.navigate(element.dataset.route)));
+    const shell = document.querySelector('.app-shell');
+    const menuButton = document.querySelector('.topbar__menu');
+    const toggleMenu = (open = !shell?.classList.contains('is-menu-open')) => {
+      shell?.classList.toggle('is-menu-open', open);
+      menuButton?.setAttribute('aria-expanded', String(open));
+      if (open) document.querySelector('.sidebar .nav-link')?.focus();
+      else menuButton?.focus();
+    };
+    document.querySelectorAll('[data-action="toggle-menu"]').forEach((element) => element.addEventListener('click', () => toggleMenu()));
+    shell?.addEventListener('keydown', (event) => { if (event.key === 'Escape' && shell.classList.contains('is-menu-open')) toggleMenu(false); });
     document.querySelector('[data-action="logout"]')?.addEventListener('click', () => this.authController.logout());
     document.querySelectorAll('[data-role]').forEach((element) => element.addEventListener('click', () => {
       if (element.dataset.role === this.state.currentUser.role) return;

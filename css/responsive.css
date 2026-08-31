@@ -1,1 +1,139 @@
-/* Responsive rules are consolidated here during the responsive pass. */
+@media (max-width: 1180px) {
+  .stats-grid, .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .management-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dashboard-grid, .admin-dashboard-grid { grid-template-columns: 1fr; }
+  .quick-actions__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .attention-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .attention-list button { grid-template-columns: auto 1fr; }
+  .attention-list button > .icon { display: none; }
+  .room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .equipment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .role-switch > span, .topbar__user > span:last-child { display: none; }
+}
+
+@media (max-width: 960px) {
+  .app-shell { display: block; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: min(var(--sidebar-width), calc(100vw - 3rem)); transform: translateX(-105%); box-shadow: 18px 0 50px rgba(10, 19, 34, .28); transition: transform .22s ease; }
+  .app-shell.is-menu-open .sidebar { transform: translateX(0); }
+  .sidebar-overlay { position: fixed; inset: 0; z-index: 35; display: block; visibility: hidden; opacity: 0; background: rgba(10, 19, 34, .48); transition: opacity .2s ease, visibility .2s ease; }
+  .app-shell.is-menu-open .sidebar-overlay { visibility: visible; opacity: 1; }
+  .topbar { position: sticky; top: 0; z-index: 30; }
+  .topbar__menu { display: inline-grid; }
+  .sidebar-role-switch { display: grid; gap: .45rem; margin-bottom: .7rem; padding: .65rem .55rem; background: rgba(255,255,255,.04); border-radius: .65rem; }
+  .sidebar-role-switch > span { color: #91a0b9; font-size: .66rem; font-weight: 700; }
+  .sidebar-role-switch .segmented-control { width: 100%; background: rgba(255,255,255,.07); }
+  .sidebar-role-switch .segmented-control button { flex: 1; color: #aebbd0; }
+  .sidebar-role-switch .segmented-control button[aria-pressed="true"] { color: #fff; background: #314363; }
+  .topbar .role-switch { display: none; }
+  .login-page { grid-template-columns: 1fr; }
+  .login-intro { min-height: auto; padding: 1.5rem clamp(1rem, 6vw, 3rem); }
+  .login-intro__content { margin: 0; padding: 3rem 0 1rem; }
+  .login-intro h1 { max-width: 38rem; font-size: clamp(2rem, 7vw, 3.2rem); }
+  .login-intro__content > p { max-width: 40rem; }
+  .login-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .login-intro__footer { display: none; }
+  .login-panel { padding: 2.5rem 1rem; }
+  .return-flow-grid, .settings-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .topbar { min-height: 4.6rem; padding: .65rem 1rem; }
+  .topbar__title h1 { font-size: 1.05rem; }
+  .topbar__title p, .topbar__user, .help-button span { display: none; }
+  .help-button { width: 2.75rem; padding: 0; }
+  .main-content { padding: 1rem; }
+  .app-footer { padding: .7rem 1rem; }
+  .page-header, .flow-header, .admin-welcome, .dashboard-welcome { align-items: stretch; flex-direction: column; }
+  .page-header .button, .dashboard-welcome > .button { width: 100%; }
+  .admin-welcome__date { width: max-content; }
+  .content-grid--2, .content-grid--3, .content-grid--4 { grid-template-columns: 1fr; }
+  .management-grid, .management-grid--carts, .room-grid, .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .management-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+  .management-summary article { align-items: flex-start; flex-direction: column; gap: .45rem; padding: .75rem; }
+  .manual-code-panel { grid-template-columns: auto 1fr; }
+  .manual-code-panel .manual-code-form { grid-column: 1 / -1; }
+  .qr-scanner, .return-flow-grid .qr-scanner { grid-template-columns: 1fr; }
+  .qr-scanner__viewport { min-height: 19rem; }
+  .confirmation-layout { grid-template-columns: 1fr; }
+  .other-teacher-panel { grid-template-columns: auto 1fr; }
+  .other-teacher-panel .field { grid-column: 1 / -1; }
+  .return-loan-card { grid-template-columns: auto 1fr; }
+  .return-loan-card > .button { grid-column: 1 / -1; width: 100%; }
+  .attention-list { grid-template-columns: 1fr; }
+  .filter-bar { align-items: stretch; }
+  .filter-bar__search { min-width: 100%; }
+  .period-filter { width: 100%; }
+  .period-filter button { flex: 1; }
+  .filter-select { flex: 1; }
+  .maintenance-card { grid-template-columns: auto 1fr; }
+  .maintenance-card > .button { grid-column: 1 / -1; width: 100%; }
+  .loan-card__details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .login-benefits { grid-template-columns: 1fr; gap: .55rem; }
+  .login-intro__content { padding-top: 2rem; }
+}
+
+@media (max-width: 580px) {
+  .button { min-height: 3rem; }
+  .icon-button { width: 3rem; height: 3rem; }
+  .topbar__actions { gap: .25rem; }
+  .notification-button, .help-button { width: 2.65rem; height: 2.65rem; min-height: 2.65rem; }
+  .main-content { padding: .8rem; }
+  .stats-grid, .admin-stats { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .stat-card, .admin-stat { padding: .8rem; }
+  .stat-card > strong { font-size: 1.55rem; }
+  .admin-stat { grid-template-columns: auto 1fr; }
+  .admin-stat > .icon { display: none; }
+  .admin-stat__icon { width: 2.45rem; height: 2.45rem; }
+  .admin-stat__content strong { font-size: 1.25rem; }
+  .dashboard-welcome { padding: 1rem; }
+  .quick-actions__list { grid-template-columns: 1fr; }
+  .card__header { padding: 1rem 1rem 0; }
+  .card__content { padding: 1rem; }
+  .management-grid, .management-grid--carts, .room-grid, .equipment-grid { grid-template-columns: 1fr; }
+  .management-summary { grid-template-columns: 1fr; }
+  .management-summary article { align-items: center; flex-direction: row; }
+  .flow-card__header { align-items: flex-start; padding: 1rem; }
+  .flow-card__content { padding: 1rem; }
+  .flow-card__actions { align-items: stretch; flex-direction: column-reverse; padding: .8rem 1rem; }
+  .flow-card__actions .button { width: 100%; }
+  .flow-card__actions .selection-hint { margin: 0; text-align: center; }
+  .stepper__item strong { font-size: .68rem; }
+  .manual-code-panel { grid-template-columns: 1fr; }
+  .manual-code-panel__icon { display: none; }
+  .manual-code-form { grid-template-columns: 1fr; }
+  .manual-code-form .button { width: 100%; }
+  .confirmation-summary { grid-template-columns: 1fr; }
+  .return-progress__header { grid-template-columns: auto 1fr; }
+  .return-progress__number { grid-column: 2; }
+  .return-footer { align-items: stretch; flex-direction: column; }
+  .return-footer .button { width: 100%; }
+  .form-grid, .detail-grid, .detail-equipment-list { grid-template-columns: 1fr; }
+  .equipment-detail { grid-template-columns: 1fr; }
+  .cart-card footer { flex-direction: column; }
+  .modal-layer { align-items: end; padding: 0; }
+  .modal { width: 100%; max-height: 92vh; border-radius: 1rem 1rem 0 0; }
+  .modal__actions { align-items: stretch; flex-direction: column-reverse; }
+  .modal__actions .button { width: 100%; }
+  .login-intro { padding: 1rem; }
+  .login-intro__content { padding: 1.5rem 0 .5rem; }
+  .login-intro h1 { font-size: 1.9rem; }
+  .login-intro__content > p, .login-benefits { display: none; }
+  .login-panel { padding: 1.2rem .8rem; }
+  .login-card { padding: 1.1rem; border-radius: 1rem; }
+  .demo-access__buttons { grid-template-columns: 1fr; }
+  .data-card { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+  .data-card__header { margin-bottom: .6rem; padding: .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .table-scroll { overflow: visible; }
+  .data-table { min-width: 0; }
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody { display: block; }
+  .data-table tr { display: block; margin-bottom: .65rem; padding: .45rem .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+  .data-table td { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--border); text-align: right; }
+  .data-table td::before { content: attr(data-label); color: var(--text-secondary); font-size: .68rem; font-weight: 750; text-align: left; }
+  .data-table td:last-child { justify-content: flex-end; border-bottom: 0; }
+  .data-table td:last-child::before { display: none; }
+  .teacher-cell { text-align: left; }
+  .teacher-actions { width: 100%; flex-direction: column; }
+  .teacher-actions .button { width: 100%; }
+  .app-footer span:last-child { display: none; }
+}
