@@ -322,6 +322,16 @@
 .cart-card footer { display: flex; gap: .45rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
 .cart-card footer .button { flex: 1; }
 
+.maintenance-filter { width: max-content; margin: 0 0 1rem auto; }
+.maintenance-card { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: .9rem; padding: 1rem; }
+.maintenance-card__icon { width: 2.8rem; height: 2.8rem; display: grid; place-items: center; color: var(--warning); background: #fff4d9; border-radius: .75rem; }
+.maintenance-card__main { min-width: 0; }
+.maintenance-card__main h3 { font-size: .9rem; }
+.maintenance-card__main > p { margin-top: .4rem; color: var(--text-secondary); font-size: .78rem; }
+.maintenance-card__meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .6rem; color: var(--text-secondary); font-size: .68rem; }
+.maintenance-card__meta span { display: inline-flex; align-items: center; gap: .3rem; }
+.resolution-note { display: grid; gap: .12rem; margin-top: .65rem; padding: .65rem; color: var(--success); background: #eef9f4; border-radius: var(--radius-sm); font-size: .72rem; }
+
 @media print {
   .sidebar, .topbar, .app-footer, .page-actions, .filter-bar, .icon-button, .button { display: none !important; }
   .app-shell { display: block; }
