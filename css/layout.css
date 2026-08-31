@@ -93,3 +93,21 @@
 .demo-user small { color: var(--text-secondary); font-size: .66rem; }
 .demo-access__password { margin-top: .75rem; color: var(--text-secondary); text-align: center; font-size: .72rem; }
 .login-support { color: var(--text-secondary); text-align: center; font-size: .76rem; }
+
+.dashboard-welcome { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.35rem 1.5rem; color: #eef4ff; background: linear-gradient(120deg, #14294e, #185adb); border-radius: var(--radius-lg); box-shadow: 0 14px 34px rgba(20, 49, 98, .18); }
+.dashboard-welcome::after { content: ''; position: absolute; right: 12%; top: -4rem; width: 14rem; height: 14rem; background: rgba(255, 255, 255, .06); border-radius: 50%; }
+.dashboard-welcome > * { position: relative; z-index: 1; }
+.dashboard-welcome .eyebrow { color: #9fc1ff; }
+.dashboard-welcome h2 { margin-top: .3rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.dashboard-welcome p:last-child { margin-top: .3rem; color: #bdcbe1; font-size: .9rem; }
+.dashboard-welcome .button { background: #fff; color: var(--primary); }
+.dashboard-alert { margin-top: 1rem; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(17rem, .8fr); gap: 1rem; }
+.quick-actions__list { display: grid; gap: .55rem; }
+.quick-action { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .75rem; color: var(--text); background: transparent; border-radius: var(--radius-sm); text-align: left; }
+.quick-action:hover { background: var(--surface-secondary); }
+.quick-action > span:first-child { width: 2.35rem; height: 2.35rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: .65rem; }
+.quick-action strong, .quick-action small { display: block; }
+.quick-action strong { font-size: .82rem; }
+.quick-action small { margin-top: .12rem; color: var(--text-secondary); font-size: .69rem; }
+.quick-action > .icon { color: var(--text-secondary); }
