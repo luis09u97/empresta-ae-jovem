@@ -22,6 +22,9 @@ import { CartService } from './services/CartService.js';
 import { CartController } from './controllers/CartController.js';
 import { MaintenanceController } from './controllers/MaintenanceController.js';
 import { TeacherController } from './controllers/TeacherController.js';
+import { Tutorial } from './components/Tutorial.js';
+import { Modal } from './components/Modal.js';
+import { icon } from './components/Icon.js';
 
 class Application {
   constructor() {
@@ -36,6 +39,7 @@ class Application {
     this.teacherService = new TeacherService(this.storage);
     this.cartService = new CartService(this.storage);
     this.historyService = new HistoryService(this.storage);
+    this.tutorial = new Tutorial();
     this.state.currentUser = this.authService.getSession();
     this.authController = new AuthController({ root: this.root, state: this.state, authService: this.authService });
     this.dashboardController = new DashboardController({ state: this.state, loanService: this.loanService, roomService: this.roomService, maintenanceService: this.maintenanceService, equipmentService: this.equipmentService, teacherService: this.teacherService });
@@ -73,6 +77,9 @@ class Application {
     this.bindShell();
     controller?.bind(() => this.render(this.state.route, this.state.routeParams));
     document.querySelector('#main-content')?.focus({ preventScroll: true });
+    if (route === ROUTES.DASHBOARD && this.tutorial.shouldStart(this.state.currentUser.role)) setTimeout(() => {
+      if (this.state.route === ROUTES.DASHBOARD && this.tutorial.shouldStart(this.state.currentUser.role)) this.tutorial.start(this.state.currentUser.role);
+    }, 350);
   }
 
   bindShell() {
@@ -85,7 +92,21 @@ class Application {
       Toast.show(`Perfil alterado para ${user.role === 'admin' ? 'Administrador' : 'Professor'}.`, 'info');
       this.state.navigate(ROUTES.DASHBOARD);
     }));
-    document.querySelector('[data-action="reminder"]')?.addEventListener('click', () => Toast.show('O lembrete de devolução será exibido aqui.', 'info'));
+    document.querySelector('[data-action="tutorial"]')?.addEventListener('click', () => this.tutorial.start(this.state.currentUser.role, false));
+    document.querySelector('[data-action="reminder"]')?.addEventListener('click', () => this.showReminder());
+  }
+
+  showReminder() {
+    const user = this.state.currentUser;
+    const active = user.role === 'admin' ? this.loanService.list().filter((loan) => ['active', 'pending'].includes(loan.status)) : this.loanService.activeForTeacher(user.id);
+    const pending = active.reduce((total, loan) => total + loan.pendingCount, 0);
+    Modal.open({
+      title: user.role === 'admin' ? 'Devoluções pendentes' : 'Lembrete de devolução',
+      content: pending ? `<div class="reminder-content"><span>${icon('bell', { size: 30 })}</span><div><strong>${pending} ${pending === 1 ? 'equipamento ainda precisa' : 'equipamentos ainda precisam'} ser devolvido${pending === 1 ? '' : 's'}.</strong><p>Realize a devolução para manter o controle atualizado e evitar novos bloqueios.</p><small>Lembrete programado para 21:30</small></div></div>` : `<div class="reminder-content reminder-content--success"><span>${icon('check', { size: 30 })}</span><div><strong>Nenhuma devolução pendente.</strong><p>Todos os equipamentos sob sua responsabilidade estão em dia.</p></div></div>`,
+      confirmLabel: pending ? 'Devolver agora' : 'Entendi',
+      cancelLabel: pending ? 'Lembrar depois' : '',
+      onConfirm: () => { if (pending) this.state.navigate(ROUTES.RETURNS); },
+    });
   }
 }
 

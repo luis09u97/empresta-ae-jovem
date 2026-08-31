@@ -367,6 +367,25 @@
 .attention-list small { margin-top: .12rem; color: var(--text-secondary); font-size: .65rem; }
 .attention-list button > .icon { color: var(--text-secondary); }
 
+.tutorial-welcome { display: grid; justify-items: center; gap: .65rem; padding: .6rem 0; text-align: center; }
+.tutorial-welcome > span { width: 4.3rem; height: 4.3rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: 1.2rem; }
+.tutorial-welcome h3 { max-width: 26rem; font-size: 1.15rem; }
+.tutorial-welcome p { max-width: 29rem; color: var(--text-secondary); font-size: .82rem; }
+.tutorial-step { display: grid; justify-items: center; gap: .55rem; text-align: center; }
+.tutorial-step__progress { width: 100%; margin-bottom: .7rem; }
+.tutorial-step__progress > span { display: block; margin-bottom: .35rem; color: var(--text-secondary); font-size: .7rem; text-align: left; }
+.tutorial-step__progress > div { overflow: hidden; height: .4rem; background: var(--surface-secondary); border-radius: 999px; }
+.tutorial-step__progress i { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.tutorial-step__icon { width: 4rem; height: 4rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: 1.1rem; }
+.tutorial-step h3 { margin-top: .25rem; font-size: 1.2rem; }
+.tutorial-step p { max-width: 29rem; color: var(--text-secondary); font-size: .85rem; }
+.reminder-content { display: flex; align-items: flex-start; gap: .9rem; }
+.reminder-content > span { width: 3.5rem; height: 3.5rem; display: grid; flex: 0 0 auto; place-items: center; color: var(--warning); background: #fff4d9; border-radius: .9rem; }
+.reminder-content strong { font-size: .92rem; }
+.reminder-content p { margin-top: .35rem; color: var(--text-secondary); font-size: .8rem; }
+.reminder-content small { display: block; margin-top: .6rem; color: var(--text-secondary); font-size: .68rem; }
+.reminder-content--success > span { color: var(--success); background: #e7f6ef; }
+
 @media print {
   .sidebar, .topbar, .app-footer, .page-actions, .filter-bar, .icon-button, .button { display: none !important; }
   .app-shell { display: block; }
