@@ -35,6 +35,8 @@ export class LoanService {
   }
 
   create({ teacherId, roomId, equipmentIds }) {
+    const teacher = this.storage.read().users.find((user) => user.id === teacherId && user.role === 'teacher');
+    if (!teacher || teacher.status === 'blocked') throw new Error('Seu perfil está bloqueado para novos empréstimos. Procure a administração da escola.');
     if (this.activeForTeacher(teacherId).length) throw new Error('Você possui equipamentos que precisam ser devolvidos antes de um novo empréstimo.');
     const equipment = equipmentIds.map((id) => this.equipmentService.getById(id));
     if (!equipmentIds.length) throw new Error('Adicione ao menos um equipamento.');

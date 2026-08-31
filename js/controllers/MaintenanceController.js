@@ -5,7 +5,7 @@ import { Toast } from '../components/Toast.js';
 export class MaintenanceController {
   constructor({ state, maintenanceService, equipmentService, teacherService, loanService }) {
     Object.assign(this, { state, maintenanceService, equipmentService, teacherService, loanService });
-    this.view = new MaintenanceView(); this.filter = 'all';
+    this.view = new MaintenanceView(); this.filter = 'all'; this.lastRole = null;
   }
   getRecords() {
     const role = this.state.currentUser.role;
@@ -13,7 +13,10 @@ export class MaintenanceController {
     if (this.filter !== 'all') records = records.filter((item) => item.status === this.filter);
     return records.map((record) => ({ ...record, equipment: this.equipmentService.getById(record.equipmentId), reporter: this.teacherService.getById(record.reportedById) ?? (record.reportedById === this.state.currentUser.id ? this.state.currentUser : null) })).filter((record) => record.equipment);
   }
-  render() { return this.view.render({ records: this.getRecords(), role: this.state.currentUser.role, filter: this.filter }); }
+  render() {
+    if (this.lastRole !== this.state.currentUser.role) { this.filter = 'all'; this.lastRole = this.state.currentUser.role; }
+    return this.view.render({ records: this.getRecords(), role: this.state.currentUser.role, filter: this.filter });
+  }
   bind(rerender) {
     document.querySelector('[data-action="add-maintenance"]')?.addEventListener('click', () => this.openForm(rerender));
     document.querySelectorAll('[data-maintenance-filter]').forEach((button) => button.addEventListener('click', () => { this.filter = button.dataset.maintenanceFilter; rerender(); }));

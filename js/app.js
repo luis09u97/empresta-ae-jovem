@@ -69,6 +69,11 @@ class Application {
     }
     if (route === ROUTES.LOGIN) return this.state.navigate(ROUTES.DASHBOARD);
 
+    const adminOnlyRoutes = new Set([ROUTES.EQUIPMENT, ROUTES.TEACHERS, ROUTES.ROOMS, ROUTES.CARTS, ROUTES.MAINTENANCE, ROUTES.SETTINGS]);
+    const teacherOnlyRoutes = new Set([ROUTES.NEW_LOAN, ROUTES.PROBLEMS]);
+    if (this.state.currentUser.role !== 'admin' && adminOnlyRoutes.has(route)) return this.state.navigate(ROUTES.DASHBOARD);
+    if (this.state.currentUser.role === 'admin' && teacherOnlyRoutes.has(route)) return this.state.navigate(ROUTES.DASHBOARD);
+
     const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController, [ROUTES.CARTS]: this.cartController, [ROUTES.MAINTENANCE]: this.maintenanceController, [ROUTES.PROBLEMS]: this.maintenanceController, [ROUTES.TEACHERS]: this.teacherController, [ROUTES.SETTINGS]: this.settingsController })[route] ?? null;
     const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
@@ -100,9 +105,12 @@ class Application {
     document.querySelectorAll('[data-role]').forEach((element) => element.addEventListener('click', () => {
       if (element.dataset.role === this.state.currentUser.role) return;
       const user = this.authService.switchRole(element.dataset.role);
+      this.state.resetLoanDraft();
+      this.state.resetReturnDraft();
       this.state.patch({ currentUser: user });
       Toast.show(`Perfil alterado para ${user.role === 'admin' ? 'Administrador' : 'Professor'}.`, 'info');
-      this.state.navigate(ROUTES.DASHBOARD);
+      if (this.state.route === ROUTES.DASHBOARD) this.render(ROUTES.DASHBOARD, {});
+      else this.state.navigate(ROUTES.DASHBOARD);
     }));
     document.querySelector('[data-action="tutorial"]')?.addEventListener('click', () => this.tutorial.start(this.state.currentUser.role, false));
     document.querySelector('[data-action="reminder"]')?.addEventListener('click', () => this.showReminder());

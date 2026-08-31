@@ -9,6 +9,7 @@ export class HistoryController {
     Object.assign(this, { state, loanService, teacherService, roomService });
     this.view = new HistoryView();
     this.filters = { search: '', period: 'all', teacher: 'all', room: 'all', status: 'all' };
+    this.lastRole = null;
   }
 
   getLoans() {
@@ -34,6 +35,10 @@ export class HistoryController {
   }
 
   render() {
+    if (this.lastRole !== this.state.currentUser.role) {
+      this.filters = { search: '', period: 'all', teacher: 'all', room: 'all', status: 'all' };
+      this.lastRole = this.state.currentUser.role;
+    }
     if (this.state.currentUser.role === 'admin' && this.state.routeParams.teacher) {
       this.filters.teacher = this.state.routeParams.teacher;
       delete this.state.routeParams.teacher;

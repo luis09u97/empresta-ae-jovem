@@ -24,6 +24,8 @@ export class AuthController {
 
   logout() {
     this.authService.logout();
+    this.state.resetLoanDraft();
+    this.state.resetReturnDraft();
     this.state.patch({ currentUser: null });
     this.state.navigate(ROUTES.LOGIN);
   }
