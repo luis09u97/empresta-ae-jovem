@@ -7,7 +7,7 @@ export class AppState extends EventTarget {
     this.route = ROUTES.LOGIN;
     this.routeParams = {};
     this.loanDraft = { roomId: null, equipmentIds: [], step: 1 };
-    this.returnDraft = { loanId: null, equipmentIds: [], returnedById: null };
+    this.returnDraft = { loanId: null, equipmentIds: [], returnedById: null, ownerId: null };
   }
 
   patch(changes, eventName = 'change') {
@@ -23,5 +23,5 @@ export class AppState extends EventTarget {
   }
 
   resetLoanDraft() { this.loanDraft = { roomId: null, equipmentIds: [], step: 1 }; }
-  resetReturnDraft() { this.returnDraft = { loanId: null, equipmentIds: [], returnedById: null }; }
+  resetReturnDraft() { this.returnDraft = { loanId: null, equipmentIds: [], returnedById: null, ownerId: null }; }
 }

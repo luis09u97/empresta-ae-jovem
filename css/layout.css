@@ -129,3 +129,8 @@
 .blocked-summary { min-width: min(22rem, 100%); display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; margin: .6rem 0; padding: 1rem; background: var(--surface-secondary); border-radius: var(--radius-md); text-align: left; }
 .blocked-summary span { color: var(--text-secondary); font-size: .8rem; }
 .blocked-summary strong { text-align: right; font-size: .83rem; }
+
+.return-flow-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, .65fr); gap: 1rem; }
+.return-flow-grid .qr-scanner { grid-template-columns: minmax(15rem, .8fr) minmax(15rem, 1.2fr); }
+.return-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1rem; }
+.return-footer > div { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--text-secondary); font-size: .76rem; }

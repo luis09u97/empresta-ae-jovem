@@ -204,3 +204,36 @@
 .qr-demo-options summary { width: max-content; cursor: pointer; }
 .qr-demo-options div { display: flex; gap: .45rem; margin-top: .45rem; }
 .qr-demo-options button { padding: .3rem .5rem; color: #b8c5d8; background: rgba(255,255,255,.06); border-radius: .35rem; font-size: .65rem; }
+
+.other-teacher-panel { display: grid; grid-template-columns: auto 1fr minmax(14rem, .4fr); align-items: center; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: #edf7ff; border: 1px solid #bdd8ee; border-radius: var(--radius-lg); }
+.other-teacher-panel__icon { width: 2.8rem; height: 2.8rem; display: grid; place-items: center; color: var(--info); background: var(--surface); border-radius: .75rem; }
+.other-teacher-panel h3 { font-size: .9rem; }
+.other-teacher-panel p { margin-top: .2rem; color: var(--text-secondary); font-size: .72rem; }
+.return-loan-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1rem; }
+.return-loan-card__icon { width: 3rem; height: 3rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: .8rem; }
+.return-loan-card__main { min-width: 0; }
+.return-loan-card__main h3 { font-size: .95rem; }
+.return-loan-card__main p { margin-top: .35rem; color: var(--text-secondary); font-size: .78rem; }
+.return-loan-card__main > small { display: block; margin-top: .22rem; color: var(--text-secondary); font-size: .7rem; }
+.inline-empty--large { min-height: 13rem; }
+.inline-empty--large > span strong, .inline-empty--large > span small { display: block; }
+.inline-empty--large > span small { margin-top: .2rem; font-size: .72rem; }
+.return-progress { margin-bottom: 1rem; padding: 1rem; }
+.return-progress__header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; }
+.return-progress__header > span:first-child { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: .65rem; }
+.return-progress__header strong { font-size: .88rem; }
+.return-progress__header p { margin-top: .15rem; color: var(--text-secondary); font-size: .72rem; }
+.return-progress__number { color: var(--primary); font-size: 1.1rem; font-weight: 850; }
+.progress-bar { overflow: hidden; height: .48rem; margin-top: .8rem; background: var(--surface-secondary); border-radius: 999px; }
+.progress-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), #4f93ff); border-radius: inherit; transition: width .25s ease; }
+.return-checklist { align-self: start; }
+.return-checklist ul { display: grid; gap: .45rem; }
+.return-checklist li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .65rem; padding: .65rem; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.return-checklist li > span:first-child { width: 2.15rem; height: 2.15rem; display: grid; place-items: center; color: var(--text-secondary); background: var(--surface-secondary); border-radius: .55rem; }
+.return-checklist li strong, .return-checklist li small { display: block; }
+.return-checklist li strong { font-size: .8rem; }
+.return-checklist li small { color: var(--text-secondary); font-size: .67rem; }
+.return-checklist li > span:last-child { color: var(--text-secondary); font-size: .67rem; }
+.return-checklist li.is-returned { border-color: #b6ddca; background: #f4fbf8; }
+.return-checklist li.is-returned > span:first-child, .return-checklist li.is-returned > span:last-child { color: var(--success); }
+.return-checklist li > span:last-child .icon { display: inline; vertical-align: middle; }

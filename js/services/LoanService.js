@@ -60,4 +60,17 @@ export class LoanService {
       return new Loan(loan);
     });
   }
+
+  completeReturn(id, returnedById, identifiedIds) {
+    return this.storage.update((database) => {
+      const loan = database.loans.find((item) => item.id === id);
+      if (!loan) throw new Error('Empréstimo não encontrado.');
+      const returnedIds = [...new Set([...loan.returnedEquipmentIds, ...identifiedIds])];
+      if (returnedIds.length !== loan.equipmentIds.length) throw new Error('Identifique todos os equipamentos antes de confirmar.');
+      Object.assign(loan, { returnedEquipmentIds: returnedIds, returnedById, returnedAt: new Date().toISOString(), status: 'returned' });
+      database.equipment.forEach((item) => { if (loan.equipmentIds.includes(item.id) && item.status !== 'maintenance') Object.assign(item, { status: 'available', currentRoomId: null }); });
+      database.history.unshift({ id: uid('history'), type: 'loan-returned', message: `Empréstimo ${loan.number} devolvido.`, entityId: loan.id, actorId: returnedById, createdAt: loan.returnedAt, metadata: { teacherId: loan.teacherId, returnedById, equipmentIds: returnedIds } });
+      return new Loan(loan);
+    });
+  }
 }
