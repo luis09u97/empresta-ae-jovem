@@ -2,6 +2,7 @@ import { icon } from '../components/Icon.js';
 import { RoomCard } from '../components/RoomCard.js';
 import { EquipmentCard } from '../components/EquipmentCard.js';
 import { formatDateTime } from '../utils/formatters.js';
+import { QRScanner } from '../components/QRScanner.js';
 
 const steps = [['1', 'Sala'], ['2', 'Equipamentos'], ['3', 'Confirmação']];
 
@@ -45,6 +46,7 @@ export class LoanView {
   equipmentStep(available, selected, room) {
     return `<header class="flow-card__header"><span class="flow-card__number">2</span><div><h2>Adicione os equipamentos</h2><p>${room?.name ?? 'Sala'} · use o código de identificação de cada item.</p></div><span class="selection-count"><strong>${selected.length}</strong> adicionados</span></header>
       <div class="flow-card__content stack">
+        ${QRScanner.render()}
         <section class="manual-code-panel" aria-labelledby="manual-code-title">
           <div class="manual-code-panel__icon">${icon('laptop', { size: 25 })}</div>
           <div><h3 id="manual-code-title">Digitar código manualmente</h3><p>O código fica na etiqueta do equipamento. Exemplo: NB-001.</p></div>

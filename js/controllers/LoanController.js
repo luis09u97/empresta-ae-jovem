@@ -2,6 +2,7 @@ import { LoanView } from '../views/LoanView.js';
 import { Modal } from '../components/Modal.js';
 import { ConfirmDialog } from '../components/ConfirmDialog.js';
 import { Toast } from '../components/Toast.js';
+import { QRScanner } from '../components/QRScanner.js';
 
 export class LoanController {
   constructor({ state, loanService, roomService, equipmentService }) {
@@ -40,6 +41,15 @@ export class LoanController {
     document.querySelector('[data-action="cancel-loan"]')?.addEventListener('click', () => this.cancel());
     document.querySelector('[data-action="confirm-loan"]')?.addEventListener('click', () => this.confirm(context));
     document.querySelector('#equipment-code-form')?.addEventListener('submit', (event) => this.addByCode(event, rerender));
+    if (this.state.loanDraft.step === 2) {
+      QRScanner.bind({
+        codes: context.availableEquipment.map((item) => item.code),
+        onScan: (code) => {
+          const item = this.equipmentService.findByCode(code);
+          if (item?.isAvailable && !this.state.loanDraft.equipmentIds.includes(item.id)) this.addEquipment(item.id, rerender);
+        },
+      });
+    }
   }
 
   addByCode(event, rerender) {
