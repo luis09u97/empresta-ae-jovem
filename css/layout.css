@@ -111,3 +111,21 @@
 .quick-action strong { font-size: .82rem; }
 .quick-action small { margin-top: .12rem; color: var(--text-secondary); font-size: .69rem; }
 .quick-action > .icon { color: var(--text-secondary); }
+
+.flow-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.flow-header h2 { margin-top: .3rem; font-size: 1.55rem; }
+.flow-header p:last-child { margin-top: .28rem; color: var(--text-secondary); font-size: .87rem; }
+.flow-card { overflow: hidden; }
+.flow-card__header { display: flex; align-items: center; gap: .85rem; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--border); }
+.flow-card__header p { margin-top: .2rem; color: var(--text-secondary); font-size: .78rem; }
+.flow-card__number { width: 2.25rem; height: 2.25rem; display: grid; flex: 0 0 auto; place-items: center; color: #fff; background: var(--primary); border-radius: .65rem; font-weight: 850; }
+.flow-card__content { padding: 1.25rem; }
+.flow-card__actions { min-height: 4.4rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; padding: .8rem 1.25rem; background: var(--surface-secondary); border-top: 1px solid var(--border); }
+.flow-card__actions .selection-hint { margin-right: auto; }
+.confirmation-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.25rem; }
+.blocked-state { min-height: 31rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; padding: 2rem; text-align: center; }
+.blocked-state__icon { width: 4.25rem; height: 4.25rem; display: grid; place-items: center; color: var(--danger); background: #fdebec; border-radius: 1.2rem; }
+.blocked-state > p:not(.eyebrow) { max-width: 31rem; color: var(--text-secondary); }
+.blocked-summary { min-width: min(22rem, 100%); display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; margin: .6rem 0; padding: 1rem; background: var(--surface-secondary); border-radius: var(--radius-md); text-align: left; }
+.blocked-summary span { color: var(--text-secondary); font-size: .8rem; }
+.blocked-summary strong { text-align: right; font-size: .83rem; }

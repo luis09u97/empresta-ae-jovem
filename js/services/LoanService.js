@@ -34,6 +34,22 @@ export class LoanService {
     };
   }
 
+  create({ teacherId, roomId, equipmentIds }) {
+    if (this.activeForTeacher(teacherId).length) throw new Error('Você possui equipamentos que precisam ser devolvidos antes de um novo empréstimo.');
+    const equipment = equipmentIds.map((id) => this.equipmentService.getById(id));
+    if (!equipmentIds.length) throw new Error('Adicione ao menos um equipamento.');
+    if (equipment.some((item) => !item || !item.isAvailable)) throw new Error('Um dos equipamentos selecionados não está mais disponível.');
+    const database = this.storage.read();
+    const highestNumber = Math.max(0, ...database.loans.map((loan) => Number(loan.number.replace(/\D/g, '')) || 0));
+    const loan = new Loan({ id: uid('loan'), number: `#${String(highestNumber + 1).padStart(5, '0')}`, teacherId, roomId, equipmentIds, returnedEquipmentIds: [], borrowedAt: new Date().toISOString(), status: 'active' });
+    this.storage.update((data) => {
+      data.loans.unshift(loan);
+      data.equipment.forEach((item) => { if (equipmentIds.includes(item.id)) Object.assign(item, { status: 'in-use', currentRoomId: roomId }); });
+      data.history.unshift({ id: uid('history'), type: 'loan-created', message: `Empréstimo ${loan.number} realizado.`, entityId: loan.id, actorId: teacherId, createdAt: loan.borrowedAt, metadata: { roomId, equipmentIds } });
+    });
+    return loan;
+  }
+
   renew(id, roomId, actorId) {
     return this.storage.update((database) => {
       const loan = database.loans.find((item) => item.id === id);

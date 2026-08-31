@@ -11,6 +11,7 @@ import { RoomService } from './services/RoomService.js';
 import { MaintenanceService } from './services/MaintenanceService.js';
 import { LoanService } from './services/LoanService.js';
 import { DashboardController } from './controllers/DashboardController.js';
+import { LoanController } from './controllers/LoanController.js';
 
 class Application {
   constructor() {
@@ -25,6 +26,7 @@ class Application {
     this.state.currentUser = this.authService.getSession();
     this.authController = new AuthController({ root: this.root, state: this.state, authService: this.authService });
     this.dashboardController = new DashboardController({ state: this.state, loanService: this.loanService, roomService: this.roomService, maintenanceService: this.maintenanceService });
+    this.loanController = new LoanController({ state: this.state, loanService: this.loanService, roomService: this.roomService, equipmentService: this.equipmentService });
     this.router = new Router((route, params) => this.render(route, params));
   }
 
@@ -41,7 +43,7 @@ class Application {
     }
     if (route === ROUTES.LOGIN) return this.state.navigate(ROUTES.DASHBOARD);
 
-    const controller = route === ROUTES.DASHBOARD ? this.dashboardController : null;
+    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController })[route] ?? null;
     const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,
