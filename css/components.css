@@ -305,6 +305,23 @@
 .management-card__metric strong { color: var(--primary); }
 .management-card footer { margin-top: .8rem; }
 
+.management-grid--carts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cart-card { padding: 1rem; }
+.cart-card__header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .7rem; }
+.cart-card__icon { width: 2.8rem; height: 2.8rem; display: grid; place-items: center; color: var(--primary); background: #e8f1ff; border-radius: .75rem; }
+.cart-card__header small { color: var(--text-secondary); font-size: .66rem; }
+.cart-card__header h3 { margin-top: .08rem; font-size: .9rem; }
+.cart-card__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1rem; }
+.cart-card__details div { padding: .6rem; background: var(--surface-secondary); border-radius: .5rem; }
+.cart-card__details dt { color: var(--text-secondary); font-size: .65rem; }
+.cart-card__details dd { margin-top: .15rem; font-size: .76rem; font-weight: 700; }
+.capacity-meter { margin-top: .85rem; }
+.capacity-meter > div { overflow: hidden; height: .42rem; background: var(--surface-secondary); border-radius: 999px; }
+.capacity-meter > div span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.capacity-meter small { display: block; margin-top: .3rem; color: var(--text-secondary); font-size: .65rem; text-align: right; }
+.cart-card footer { display: flex; gap: .45rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+.cart-card footer .button { flex: 1; }
+
 @media print {
   .sidebar, .topbar, .app-footer, .page-actions, .filter-bar, .icon-button, .button { display: none !important; }
   .app-shell { display: block; }
