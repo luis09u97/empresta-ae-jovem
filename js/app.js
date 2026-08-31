@@ -14,6 +14,8 @@ import { DashboardController } from './controllers/DashboardController.js';
 import { LoanController } from './controllers/LoanController.js';
 import { TeacherService } from './services/TeacherService.js';
 import { ReturnController } from './controllers/ReturnController.js';
+import { HistoryService } from './services/HistoryService.js';
+import { HistoryController } from './controllers/HistoryController.js';
 
 class Application {
   constructor() {
@@ -26,11 +28,13 @@ class Application {
     this.maintenanceService = new MaintenanceService(this.storage);
     this.loanService = new LoanService(this.storage, this.equipmentService);
     this.teacherService = new TeacherService(this.storage);
+    this.historyService = new HistoryService(this.storage);
     this.state.currentUser = this.authService.getSession();
     this.authController = new AuthController({ root: this.root, state: this.state, authService: this.authService });
     this.dashboardController = new DashboardController({ state: this.state, loanService: this.loanService, roomService: this.roomService, maintenanceService: this.maintenanceService });
     this.loanController = new LoanController({ state: this.state, loanService: this.loanService, roomService: this.roomService, equipmentService: this.equipmentService });
     this.returnController = new ReturnController({ state: this.state, loanService: this.loanService, equipmentService: this.equipmentService, teacherService: this.teacherService });
+    this.historyController = new HistoryController({ state: this.state, loanService: this.loanService, teacherService: this.teacherService, roomService: this.roomService });
     this.router = new Router((route, params) => this.render(route, params));
   }
 
@@ -47,7 +51,7 @@ class Application {
     }
     if (route === ROUTES.LOGIN) return this.state.navigate(ROUTES.DASHBOARD);
 
-    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController })[route] ?? null;
+    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController })[route] ?? null;
     const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,
