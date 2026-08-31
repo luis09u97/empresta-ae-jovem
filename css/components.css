@@ -332,6 +332,10 @@
 .maintenance-card__meta span { display: inline-flex; align-items: center; gap: .3rem; }
 .resolution-note { display: grid; gap: .12rem; margin-top: .65rem; padding: .65rem; color: var(--success); background: #eef9f4; border-radius: var(--radius-sm); font-size: .72rem; }
 
+.teacher-cell { display: flex; align-items: center; gap: .65rem; }
+.teacher-actions { display: flex; align-items: center; gap: .3rem; }
+.teacher-actions .button { min-height: 2.35rem; padding: .45rem .65rem; font-size: .72rem; }
+
 @media print {
   .sidebar, .topbar, .app-footer, .page-actions, .filter-bar, .icon-button, .button { display: none !important; }
   .app-shell { display: block; }

@@ -34,6 +34,10 @@ export class HistoryController {
   }
 
   render() {
+    if (this.state.currentUser.role === 'admin' && this.state.routeParams.teacher) {
+      this.filters.teacher = this.state.routeParams.teacher;
+      delete this.state.routeParams.teacher;
+    }
     return this.view.render({ loans: this.getLoans(), filters: this.filters, role: this.state.currentUser.role, mode: this.state.route, teachers: this.teacherService.list(), rooms: this.roomService.list() });
   }
 
