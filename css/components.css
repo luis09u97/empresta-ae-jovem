@@ -273,6 +273,19 @@
 .detail-equipment-list strong { font-size: .78rem; }
 .detail-equipment-list small { color: var(--text-secondary); font-size: .66rem; }
 
+.table-actions { display: flex; gap: .15rem; }
+.data-table td > .icon { display: inline; margin-right: .25rem; vertical-align: middle; color: var(--text-secondary); }
+.qr-code { display: inline-grid; grid-template-columns: repeat(9, 1fr); gap: 1px; padding: 3px; background: #fff; border: 1px solid var(--border); border-radius: .25rem; }
+.qr-code--sm { width: 2.2rem; height: 2.2rem; }
+.qr-code--lg { width: 8rem; height: 8rem; gap: 2px; padding: .45rem; }
+.qr-code i { display: block; background: transparent; }
+.qr-code i.is-active { background: #101b31; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.form-grid__message { grid-column: 1 / -1; }
+.equipment-detail { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.2rem; margin-bottom: 1rem; }
+.equipment-detail__qr { display: grid; justify-items: center; gap: .35rem; }
+.equipment-detail__qr small { color: var(--text-secondary); font-size: .67rem; }
+
 @media print {
   .sidebar, .topbar, .app-footer, .page-actions, .filter-bar, .icon-button, .button { display: none !important; }
   .app-shell { display: block; }
