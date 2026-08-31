@@ -38,7 +38,7 @@ class Application {
     this.historyService = new HistoryService(this.storage);
     this.state.currentUser = this.authService.getSession();
     this.authController = new AuthController({ root: this.root, state: this.state, authService: this.authService });
-    this.dashboardController = new DashboardController({ state: this.state, loanService: this.loanService, roomService: this.roomService, maintenanceService: this.maintenanceService });
+    this.dashboardController = new DashboardController({ state: this.state, loanService: this.loanService, roomService: this.roomService, maintenanceService: this.maintenanceService, equipmentService: this.equipmentService, teacherService: this.teacherService });
     this.loanController = new LoanController({ state: this.state, loanService: this.loanService, roomService: this.roomService, equipmentService: this.equipmentService });
     this.returnController = new ReturnController({ state: this.state, loanService: this.loanService, equipmentService: this.equipmentService, teacherService: this.teacherService });
     this.historyController = new HistoryController({ state: this.state, loanService: this.loanService, teacherService: this.teacherService, roomService: this.roomService });

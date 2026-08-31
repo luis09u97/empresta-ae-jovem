@@ -134,3 +134,14 @@
 .return-flow-grid .qr-scanner { grid-template-columns: minmax(15rem, .8fr) minmax(15rem, 1.2fr); }
 .return-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1rem; }
 .return-footer > div { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--text-secondary); font-size: .76rem; }
+
+.admin-welcome { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-welcome h2 { margin-top: .2rem; font-size: 1.55rem; }
+.admin-welcome > div:first-child > p:last-child { margin-top: .25rem; color: var(--text-secondary); font-size: .82rem; }
+.admin-welcome__date { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.admin-welcome__date > .icon { color: var(--primary); }
+.admin-welcome__date small, .admin-welcome__date strong { display: block; }
+.admin-welcome__date small { color: var(--text-secondary); font-size: .64rem; }
+.admin-welcome__date strong { font-size: .75rem; }
+.admin-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(18rem, .65fr); gap: 1rem; }
+.latest-loans { margin-top: 1rem; }
