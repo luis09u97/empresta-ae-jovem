@@ -25,6 +25,7 @@ import { TeacherController } from './controllers/TeacherController.js';
 import { Tutorial } from './components/Tutorial.js';
 import { Modal } from './components/Modal.js';
 import { icon } from './components/Icon.js';
+import { SettingsController } from './controllers/SettingsController.js';
 
 class Application {
   constructor() {
@@ -51,6 +52,7 @@ class Application {
     this.cartController = new CartController({ cartService: this.cartService, equipmentService: this.equipmentService });
     this.maintenanceController = new MaintenanceController({ state: this.state, maintenanceService: this.maintenanceService, equipmentService: this.equipmentService, teacherService: this.teacherService, loanService: this.loanService });
     this.teacherController = new TeacherController({ state: this.state, teacherService: this.teacherService, loanService: this.loanService });
+    this.settingsController = new SettingsController({ state: this.state, storageService: this.storage });
     this.router = new Router((route, params) => this.render(route, params));
   }
 
@@ -67,7 +69,7 @@ class Application {
     }
     if (route === ROUTES.LOGIN) return this.state.navigate(ROUTES.DASHBOARD);
 
-    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController, [ROUTES.CARTS]: this.cartController, [ROUTES.MAINTENANCE]: this.maintenanceController, [ROUTES.PROBLEMS]: this.maintenanceController, [ROUTES.TEACHERS]: this.teacherController })[route] ?? null;
+    const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController, [ROUTES.CARTS]: this.cartController, [ROUTES.MAINTENANCE]: this.maintenanceController, [ROUTES.PROBLEMS]: this.maintenanceController, [ROUTES.TEACHERS]: this.teacherController, [ROUTES.SETTINGS]: this.settingsController })[route] ?? null;
     const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,
