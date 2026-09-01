@@ -31,7 +31,7 @@ export const Sidebar = ({ user, activeRoute }) => {
     <aside class="sidebar" id="sidebar" aria-label="Menu principal">
       <div class="brand" aria-label="Empresta Aê">
         <span class="brand__mark">${icon('laptop', { size: 25 })}</span>
-        <span><strong>Empresta Aê</strong><small>Controle de equipamentos</small></span>
+        <span><strong>Empresta Aê</strong><small>Secretaria de Educação</small></span>
       </div>
       <nav class="sidebar__nav">
         <p class="sidebar__label">Menu principal</p>

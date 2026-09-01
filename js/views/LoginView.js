@@ -7,12 +7,12 @@ export class LoginView {
         <section class="login-panel" aria-labelledby="login-title">
           <a class="login-brand" href="#/login" aria-label="Empresta Aê — início">
             <span class="brand__mark">${icon('laptop', { size: 26 })}</span>
-            <span><strong>Empresta Aê</strong><small>Controle de equipamentos</small></span>
+            <span><strong>Empresta Aê</strong><small>Secretaria Municipal de Educação</small></span>
           </a>
           <div class="login-card">
             <div class="login-card__heading">
               <span class="login-card__icon">${icon('laptop', { size: 25 })}</span>
-              <div><p>Uso interno</p><h2 id="login-title">Entrar no sistema</h2></div>
+              <div><p>Sistema interno</p><h2 id="login-title">Entrar no sistema</h2></div>
             </div>
             <form id="login-form" class="login-form" novalidate>
               <div id="login-error" class="form-message form-message--error" role="alert" hidden></div>

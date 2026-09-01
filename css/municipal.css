@@ -1,0 +1,312 @@
+:root {
+  --primary: #075f3d;
+  --primary-hover: #03472d;
+  --primary-soft: #e8f3ed;
+  --accent: #f3c13a;
+  --accent-soft: #fff8dc;
+  --civic-blue: #164a87;
+  --civic-blue-soft: #e8f0f8;
+  --background: #f4f6f5;
+  --surface: #ffffff;
+  --surface-secondary: #eef2f0;
+  --text: #17211d;
+  --text-secondary: #5f6c66;
+  --border: #d7ded9;
+  --radius-sm: .25rem;
+  --radius-md: .32rem;
+  --radius-lg: .38rem;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 20px rgba(23, 33, 29, .1);
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(244, 246, 245, .96)),
+    var(--background);
+}
+
+body::before {
+  background:
+    repeating-linear-gradient(115deg, rgba(7, 95, 61, .07) 0 1px, transparent 1px 3.5rem),
+    linear-gradient(120deg, transparent 0 18%, rgba(22, 74, 135, .08) 22%, transparent 30% 100%),
+    linear-gradient(120deg, transparent 0 62%, rgba(243, 193, 58, .16) 67%, transparent 72% 100%);
+  background-size: 5rem 5rem, 145% 145%, 150% 150%;
+  animation: civic-background 18s linear infinite;
+}
+
+.topbar::before,
+.login-panel::before,
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: .34rem;
+  background: linear-gradient(90deg, var(--primary) 0 45%, var(--accent) 45% 68%, var(--civic-blue) 68% 100%);
+}
+
+.topbar,
+.sidebar,
+.login-panel {
+  position: relative;
+}
+
+.topbar {
+  min-height: 4.95rem;
+  padding-top: 1.05rem;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: none;
+}
+
+.topbar__title h1 {
+  color: var(--primary);
+  font-size: 1.12rem;
+  text-transform: uppercase;
+}
+
+.sidebar {
+  padding-top: 1.35rem;
+}
+
+.brand {
+  align-items: flex-start;
+  gap: .7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand__mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.brand small,
+.login-brand small {
+  color: var(--civic-blue);
+  font-weight: 700;
+}
+
+.sidebar__label {
+  color: var(--primary);
+}
+
+.nav-link {
+  min-height: 2.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.nav-link[aria-current="page"] {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.nav-link[aria-current="page"] .icon {
+  color: #fff;
+}
+
+.nav-link[aria-current="page"]::before {
+  display: none;
+}
+
+.login-page--simple {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(244, 246, 245, .94)),
+    var(--background);
+}
+
+.login-page--simple::before {
+  inset: auto -20% 3rem -20%;
+  height: 12rem;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgba(7, 95, 61, .22) 18%, transparent 26% 100%),
+    linear-gradient(90deg, transparent 0 46%, rgba(243, 193, 58, .3) 52%, transparent 60% 100%),
+    linear-gradient(90deg, transparent 0 70%, rgba(22, 74, 135, .18) 76%, transparent 84% 100%);
+  filter: none;
+  transform: rotate(-3deg);
+  animation: civic-ribbon 11s ease-in-out infinite alternate;
+}
+
+.login-page--simple::after {
+  inset: 3rem -18% auto -18%;
+  height: 9rem;
+  opacity: .65;
+  background:
+    linear-gradient(90deg, transparent, rgba(22, 74, 135, .12), transparent),
+    linear-gradient(90deg, transparent, rgba(7, 95, 61, .13), transparent);
+  filter: none;
+  transform: rotate(4deg);
+  animation: civic-ribbon 14s ease-in-out infinite alternate-reverse;
+}
+
+.login-page--simple .login-panel {
+  width: min(27rem, 100%);
+  padding-top: 1rem;
+}
+
+.login-page--simple .login-brand {
+  width: 100%;
+  justify-content: center;
+  gap: .65rem;
+  margin-bottom: .9rem;
+  padding: .75rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 0;
+}
+
+.login-card {
+  border: 1px solid var(--border);
+  border-top: .34rem solid var(--primary);
+}
+
+.login-page--simple .login-card {
+  background: #fff;
+  backdrop-filter: none;
+  box-shadow: 0 12px 28px rgba(23, 33, 29, .1);
+}
+
+.login-card__heading {
+  padding-bottom: 1.05rem;
+}
+
+.login-card__heading h2 {
+  color: var(--primary);
+}
+
+.login-card__heading p {
+  color: var(--civic-blue);
+  text-transform: uppercase;
+}
+
+.button,
+.input,
+.select,
+.textarea,
+.demo-user,
+.card,
+.stat-card,
+.admin-stat,
+.data-card,
+.flow-card,
+.management-card,
+.cart-card,
+.maintenance-card,
+.modal,
+.toast {
+  border-radius: var(--radius-md);
+}
+
+.button--primary {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.button--primary::after {
+  display: none;
+}
+
+.button--primary:hover {
+  background: var(--primary-hover);
+}
+
+.button:hover,
+.card--interactive:hover,
+.admin-stat:hover,
+.room-card:hover,
+.equipment-card:hover,
+.management-card:hover,
+.cart-card:hover {
+  transform: translateY(-1px);
+}
+
+.segmented-control button[aria-pressed="true"],
+.period-filter button[aria-pressed="true"] {
+  background: var(--civic-blue);
+}
+
+.dashboard-welcome {
+  border-left-color: var(--accent);
+  background:
+    linear-gradient(90deg, rgba(232, 243, 237, .82), transparent),
+    #fff;
+}
+
+.dashboard-welcome .eyebrow,
+.eyebrow {
+  color: var(--civic-blue);
+}
+
+.stat-card__icon,
+.admin-stat__icon,
+.quick-action > span:first-child,
+.login-card__icon,
+.demo-user__icon {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.stat-card--info .stat-card__icon,
+.admin-stat--info .admin-stat__icon,
+.attention-list__icon.info {
+  color: var(--civic-blue);
+  background: var(--civic-blue-soft);
+}
+
+.badge {
+  border-width: 1px;
+  font-weight: 800;
+}
+
+.qr-scanner {
+  background: #073528;
+}
+
+.qr-scanner__viewport {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.2rem),
+    linear-gradient(145deg, #075f3d, #06261c);
+}
+
+.qr-corner,
+.qr-scan-line {
+  border-color: var(--accent);
+}
+
+.progress-bar span,
+.capacity-meter > div span,
+.bar-chart__item i,
+.tutorial-step__progress i {
+  background: linear-gradient(90deg, var(--primary), var(--civic-blue));
+}
+
+@keyframes civic-background {
+  from {
+    background-position: 0 0, 0% 0%, 100% 100%;
+  }
+
+  to {
+    background-position: 5rem 0, 100% 35%, 0% 45%;
+  }
+}
+
+@keyframes civic-ribbon {
+  from {
+    transform: translateX(-1.4rem) rotate(-3deg);
+  }
+
+  to {
+    transform: translateX(1.4rem) rotate(-2deg);
+  }
+}
+
+@media (max-width: 580px) {
+  .login-page--simple {
+    padding: .85rem;
+  }
+
+  .login-page--simple .login-brand {
+    justify-content: flex-start;
+  }
+}
