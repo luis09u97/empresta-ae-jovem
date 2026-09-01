@@ -73,7 +73,7 @@ Também é possível usar uma extensão de servidor estático do editor. Abrir o
 | --- | --- | --- |
 | Professor com empréstimo ativo | `joao.professor` | `prof123` |
 | Professora livre para testar novo empréstimo | `maria.professora` | `prof123` |
-| Administrador | `admin` ou `admin@escola.br` | `admin123` |
+| Administrador | `admin` | `admin123` |
 
 O seletor “Visualizar como” permite alternar rapidamente entre Professor e Administrador. Ele existe somente para demonstrar as duas experiências e não representa autenticação real.
 

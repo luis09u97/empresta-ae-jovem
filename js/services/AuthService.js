@@ -11,8 +11,7 @@ export class AuthService {
     await new Promise((resolve) => setTimeout(resolve, 650));
     const normalized = identifier.trim().toLowerCase();
     const user = this.storageService.read().users.find((candidate) =>
-      [candidate.email, candidate.username].some((value) => value.toLowerCase() === normalized)
-      && candidate.password === password
+      candidate.username.toLowerCase() === normalized && candidate.password === password
     );
     if (!user) throw new Error('Usuário ou senha incorretos. Confira os dados e tente novamente.');
     return this.saveSession(user);
