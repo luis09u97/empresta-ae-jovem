@@ -10,9 +10,9 @@ export class LoginView {
             <span><strong>Empresta Aê</strong><small>Controle de equipamentos</small></span>
           </a>
           <div class="login-intro__content">
-            <span class="login-eyebrow">Simples, seguro e organizado</span>
-            <h1>Equipamentos certos, na sala certa.</h1>
-            <p>Controle empréstimos e devoluções de notebooks e tablets sem planilhas ou complicação.</p>
+            <span class="login-eyebrow">Uso interno da escola</span>
+            <h1>Notebooks e tablets da escola.</h1>
+            <p>Registre empréstimos, devoluções e manutenção em poucos passos.</p>
             <ul role="list" class="login-benefits">
               <li>${icon('check')}<span>Empréstimos em poucos passos</span></li>
               <li>${icon('qr')}<span>QR Code ou código digitado</span></li>
@@ -55,7 +55,7 @@ export class LoginView {
                   <span class="demo-user__icon">${icon('settings')}</span><span><strong>Administrador</strong><small>admin@escola.br</small></span>${icon('chevronRight')}
                 </button>
               </div>
-              <p class="demo-access__password">Senha dos acessos: <strong>prof123</strong> ou <strong>admin123</strong></p>
+              <p class="demo-access__password">Senhas: <strong>prof123</strong> e <strong>admin123</strong></p>
             </div>
           </div>
           <p class="login-support">Precisa de ajuda? Procure a equipe de tecnologia da escola.</p>

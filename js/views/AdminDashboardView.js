@@ -8,7 +8,7 @@ export class AdminDashboardView {
   render({ user, metrics, dailyLoans, latestLoans }) {
     const max = Math.max(1, ...dailyLoans.map((day) => day.count));
     return `
-      <section class="admin-welcome"><div><p class="eyebrow">Painel administrativo</p><h2>Bom dia, ${user.firstName}.</h2><p>A escola está com <strong>${metrics.inUse} equipamentos em uso</strong> e <strong>${metrics.openMaintenance} em manutenção</strong>.</p></div><div class="admin-welcome__date">${icon('calendar')}<span><small>Resumo do sistema</small><strong>Atualizado agora</strong></span></div></section>
+      <section class="admin-welcome"><div><p class="eyebrow">Painel administrativo</p><h2>Olá, ${user.firstName}</h2><p><strong>${metrics.inUse}</strong> equipamentos em uso · <strong>${metrics.openMaintenance}</strong> em manutenção.</p></div><div class="admin-welcome__date">${icon('calendar')}<span><small>Resumo</small><strong>Agora</strong></span></div></section>
       <section class="admin-stats" aria-label="Resumo geral">
         ${AdminStat({ label: 'Total de equipamentos', value: metrics.total, helper: `${metrics.notebooks} notebooks · ${metrics.tablets} tablets`, iconName: 'laptop', route: 'equipment' })}
         ${AdminStat({ label: 'Disponíveis', value: metrics.available, helper: 'Prontos para empréstimo', iconName: 'check', tone: 'success', route: 'equipment' })}
