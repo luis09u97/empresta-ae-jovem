@@ -33,6 +33,8 @@ const paths = {
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7L20 14M20 6v5h-5"/>',
   filter: '<path d="M4 5h16l-6 7v5l-4 2v-7Z"/>',
   feedback: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/>',
+  fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6M8 9h2"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7h8M8 11h6"/>',
 };
 
 export const icon = (name, { size = 18, label = '' } = {}) => {

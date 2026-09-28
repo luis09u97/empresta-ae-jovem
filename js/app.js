@@ -27,6 +27,7 @@ import { Modal } from './components/Modal.js';
 import { icon } from './components/Icon.js';
 import { SettingsController } from './controllers/SettingsController.js';
 import { FeedbackView } from './views/FeedbackView.js';
+import { InfoPagesView } from './views/InfoPagesView.js';
 
 class Application {
   constructor() {
@@ -55,6 +56,7 @@ class Application {
     this.teacherController = new TeacherController({ state: this.state, teacherService: this.teacherService, loanService: this.loanService });
     this.settingsController = new SettingsController({ state: this.state, storageService: this.storage });
     this.feedbackView = new FeedbackView();
+    this.infoPagesView = new InfoPagesView();
     this.router = new Router((route, params) => this.render(route, params));
   }
 
@@ -80,7 +82,13 @@ class Application {
     if (this.state.currentUser.role === 'admin' && teacherOnlyRoutes.has(route)) return this.state.navigate(ROUTES.DASHBOARD);
 
     const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController, [ROUTES.CARTS]: this.cartController, [ROUTES.MAINTENANCE]: this.maintenanceController, [ROUTES.PROBLEMS]: this.maintenanceController, [ROUTES.TEACHERS]: this.teacherController, [ROUTES.SETTINGS]: this.settingsController })[route] ?? null;
-    const content = route === ROUTES.FEEDBACK ? this.feedbackView.render() : controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
+    const staticPages = {
+      [ROUTES.FEEDBACK]: () => this.feedbackView.render(),
+      [ROUTES.MANUAL]: () => this.infoPagesView.renderManual(),
+      [ROUTES.ABOUT]: () => this.infoPagesView.renderAbout(),
+      [ROUTES.TERMS]: () => this.infoPagesView.renderTerms(),
+    };
+    const content = staticPages[route]?.() ?? controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,
       activeRoute: route,

@@ -15,6 +15,11 @@ const teacherNavigation = [
     ['problems', 'warning', 'Problemas'],
     ['feedback', 'feedback', 'Feedback'],
   ]],
+  ['INFORMAÇÕES', [
+    ['manual', 'book', 'Manual'],
+    ['about', 'users', 'Sobre nós'],
+    ['terms', 'fileText', 'Termos de Uso'],
+  ]],
 ];
 
 const adminNavigation = [
@@ -36,6 +41,11 @@ const adminNavigation = [
     ['history', 'history', 'Histórico geral'],
     ['feedback', 'feedback', 'Feedback'],
     ['settings', 'settings', 'Configurações'],
+  ]],
+  ['INFORMAÇÕES', [
+    ['manual', 'book', 'Manual'],
+    ['about', 'users', 'Sobre nós'],
+    ['terms', 'fileText', 'Termos de Uso'],
   ]],
 ];
 
