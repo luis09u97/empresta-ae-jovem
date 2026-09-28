@@ -1,11 +1,15 @@
 import { STORAGE_KEYS } from '../utils/constants.js';
 import { clone } from '../utils/helpers.js';
 import { seedData } from '../data/mockData.js';
+import { SupabaseRestClient } from './SupabaseRestClient.js';
 
 export class StorageService {
   constructor(storage = window.localStorage) {
     this.storage = storage;
+    this.remote = new SupabaseRestClient();
+    this.syncTimer = null;
     this.ensureDatabase();
+    this.syncFromRemote();
   }
 
   ensureDatabase() {
@@ -22,8 +26,8 @@ export class StorageService {
   }
 
   write(database) {
-    // TODO: substituir armazenamento local por API/backend futuramente.
     this.storage.setItem(STORAGE_KEYS.DATABASE, JSON.stringify(database));
+    this.scheduleRemoteSync(database);
     return clone(database);
   }
 
@@ -36,5 +40,28 @@ export class StorageService {
 
   reset() {
     return this.write(seedData);
+  }
+
+  async syncFromRemote() {
+    try {
+      const cached = this.read();
+      const remoteDatabase = await this.remote.loadDatabase(cached);
+      if (remoteDatabase) {
+        this.storage.setItem(STORAGE_KEYS.DATABASE, JSON.stringify(remoteDatabase));
+        window.dispatchEvent(new CustomEvent('empresta-ae:database-synced'));
+        return;
+      }
+    } catch (error) {
+      console.info('Supabase indisponível. Usando armazenamento local.', error.message);
+    }
+  }
+
+  scheduleRemoteSync(database) {
+    window.clearTimeout(this.syncTimer);
+    this.syncTimer = window.setTimeout(() => {
+      this.remote.saveDatabase(database).catch((error) => {
+        console.info('Não foi possível sincronizar com o Supabase.', error.message);
+      });
+    }, 300);
   }
 }

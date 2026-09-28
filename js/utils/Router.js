@@ -12,7 +12,7 @@ export class Router {
   }
 
   handle() {
-    const raw = window.location.hash.replace(/^#\//, '') || ROUTES.LOGIN;
+    const raw = window.location.hash.replace(/^#\/?/, '') || ROUTES.LOGIN;
     const [route, query = ''] = raw.split('?');
     this.onChange(route, Object.fromEntries(new URLSearchParams(query)));
   }

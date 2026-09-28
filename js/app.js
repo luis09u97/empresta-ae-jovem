@@ -26,6 +26,7 @@ import { Tutorial } from './components/Tutorial.js';
 import { Modal } from './components/Modal.js';
 import { icon } from './components/Icon.js';
 import { SettingsController } from './controllers/SettingsController.js';
+import { FeedbackView } from './views/FeedbackView.js';
 
 class Application {
   constructor() {
@@ -53,10 +54,14 @@ class Application {
     this.maintenanceController = new MaintenanceController({ state: this.state, maintenanceService: this.maintenanceService, equipmentService: this.equipmentService, teacherService: this.teacherService, loanService: this.loanService });
     this.teacherController = new TeacherController({ state: this.state, teacherService: this.teacherService, loanService: this.loanService });
     this.settingsController = new SettingsController({ state: this.state, storageService: this.storage });
+    this.feedbackView = new FeedbackView();
     this.router = new Router((route, params) => this.render(route, params));
   }
 
   start() {
+    window.addEventListener('empresta-ae:database-synced', () => {
+      if (this.state.currentUser) this.render(this.state.route, this.state.routeParams);
+    });
     this.router.start();
   }
 
@@ -75,7 +80,7 @@ class Application {
     if (this.state.currentUser.role === 'admin' && teacherOnlyRoutes.has(route)) return this.state.navigate(ROUTES.DASHBOARD);
 
     const controller = ({ [ROUTES.DASHBOARD]: this.dashboardController, [ROUTES.NEW_LOAN]: this.loanController, [ROUTES.RETURNS]: this.returnController, [ROUTES.LOANS]: this.historyController, [ROUTES.HISTORY]: this.historyController, [ROUTES.EQUIPMENT]: this.equipmentController, [ROUTES.ROOMS]: this.roomController, [ROUTES.CARTS]: this.cartController, [ROUTES.MAINTENANCE]: this.maintenanceController, [ROUTES.PROBLEMS]: this.maintenanceController, [ROUTES.TEACHERS]: this.teacherController, [ROUTES.SETTINGS]: this.settingsController })[route] ?? null;
-    const content = controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
+    const content = route === ROUTES.FEEDBACK ? this.feedbackView.render() : controller?.render() ?? '<section class="card"><div class="empty-state"><h2>Funcionalidade em preparação</h2><p>Esta seção será disponibilizada na próxima etapa.</p></div></section>';
     this.root.innerHTML = AppShell({
       user: this.state.currentUser,
       activeRoute: route,
@@ -121,8 +126,12 @@ class Application {
     const active = user.role === 'admin' ? this.loanService.list().filter((loan) => ['active', 'pending'].includes(loan.status)) : this.loanService.activeForTeacher(user.id);
     const pending = active.reduce((total, loan) => total + loan.pendingCount, 0);
     Modal.open({
-      title: user.role === 'admin' ? 'Devoluções pendentes' : 'Lembrete de devolução',
-      content: pending ? `<div class="reminder-content"><span>${icon('bell', { size: 30 })}</span><div><strong>${pending} ${pending === 1 ? 'equipamento ainda precisa' : 'equipamentos ainda precisam'} ser devolvido${pending === 1 ? '' : 's'}.</strong><p>Realize a devolução para manter o controle atualizado e evitar novos bloqueios.</p><small>Lembrete programado para 21:30</small></div></div>` : `<div class="reminder-content reminder-content--success"><span>${icon('check', { size: 30 })}</span><div><strong>Nenhuma devolução pendente.</strong><p>Todos os equipamentos sob sua responsabilidade estão em dia.</p></div></div>`,
+      title: 'Notificações',
+      content: `<div class="notification-panel">
+        ${pending ? `<article class="notification-item notification-item--warning"><span>${icon('return')}</span><div><strong>Devolução pendente</strong><p>${pending} ${pending === 1 ? 'equipamento ainda precisa' : 'equipamentos ainda precisam'} ser devolvido${pending === 1 ? '' : 's'}.</p><small>Agora</small></div></article>` : `<article class="notification-item notification-item--success"><span>${icon('check')}</span><div><strong>Sem devoluções pendentes</strong><p>Todos os equipamentos sob sua responsabilidade estão em dia.</p><small>Hoje</small></div></article>`}
+        <article class="notification-item"><span>${icon('bell')}</span><div><strong>Lembrete do sistema</strong><p>Confira os equipamentos antes de registrar uma nova retirada.</p><small>21:30</small></div></article>
+        <article class="notification-item"><span>${icon('clipboard')}</span><div><strong>Registros atualizados</strong><p>Histórico e empréstimos recentes estão sincronizados.</p><small>Hoje</small></div></article>
+      </div>`,
       confirmLabel: pending ? 'Devolver agora' : 'Entendi',
       cancelLabel: pending ? 'Lembrar depois' : '',
       onConfirm: () => { if (pending) this.state.navigate(ROUTES.RETURNS); },

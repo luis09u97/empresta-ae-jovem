@@ -13,8 +13,7 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="stylesheet" href="css/refined.css" />
-    <link rel="stylesheet" href="css/municipal.css" />
+    <link rel="stylesheet" href="css/municipal.css?v=dark-ux-refine-1" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
@@ -23,6 +22,43 @@
     </div>
     <div id="modal-root"></div>
     <div id="toast-root" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
-    <script type="module" src="js/app.js"></script>
+    <script>
+      (() => {
+        const root = document.querySelector('#app');
+        const renderBootHelp = (title, message, actions = '') => {
+          if (!root || !root.querySelector('.boot-message')) return;
+          root.innerHTML = `
+            <main class="boot-screen" aria-labelledby="boot-title">
+              <section class="boot-card">
+                <p class="eyebrow">Inicialização</p>
+                <h1 id="boot-title">${title}</h1>
+                <p>${message}</p>
+                ${actions}
+              </section>
+            </main>
+          `;
+        };
+
+        if (window.location.protocol === 'file:') {
+          window.location.replace('http://localhost:4173');
+          return;
+        }
+
+        window.addEventListener('error', () => {
+          renderBootHelp(
+            'Não foi possível iniciar o app',
+            'Atualize a página. Se continuar igual, inicie novamente o servidor local pela pasta do projeto.',
+          );
+        });
+
+        window.setTimeout(() => {
+          renderBootHelp(
+            'O carregamento demorou mais que o esperado',
+            'Verifique se o endereço começa com http://localhost:4173 e atualize a página.',
+          );
+        }, 3000);
+      })();
+    </script>
+    <script type="module" src="js/app.js?v=feedback-route-1"></script>
   </body>
 </html>

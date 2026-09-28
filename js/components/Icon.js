@@ -32,10 +32,11 @@ const paths = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7L20 14M20 6v5h-5"/>',
   filter: '<path d="M4 5h16l-6 7v5l-4 2v-7Z"/>',
+  feedback: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/>',
 };
 
-export const icon = (name, { size = 20, label = '' } = {}) => {
+export const icon = (name, { size = 18, label = '' } = {}) => {
   const content = paths[name] ?? paths.info;
   const accessibility = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${accessibility}>${content}</svg>`;
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${accessibility}>${content}</svg>`;
 };

@@ -8,6 +8,7 @@ const titles = {
   loans: ['Empréstimos', 'Acompanhe os equipamentos em uso'],
   history: ['Histórico', 'Consulte as movimentações registradas'],
   problems: ['Problemas', 'Informe defeitos e acompanhe soluções'],
+  feedback: ['Feedback', 'Avalie o projeto Empresta Aê'],
   equipment: ['Equipamentos', 'Notebooks e tablets da escola'],
   teachers: ['Professores', 'Acesso e situação dos professores'],
   rooms: ['Salas', 'Ambientes disponíveis para uso'],
@@ -22,7 +23,12 @@ export const Header = ({ user, activeRoute }) => {
     <header class="topbar">
       <div class="topbar__title">
         <button class="icon-button topbar__menu" type="button" data-action="toggle-menu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
-        <div><h1>${title}</h1><p>${subtitle}</p></div>
+        <div class="topbar-route-title"><p>Início / ${title}</p><h1>${title}</h1><span>${subtitle}</span></div>
+        <form class="topbar-search" role="search" onsubmit="return false">
+          ${icon('search')}
+          <label class="visually-hidden" for="global-search">Pesquisar</label>
+          <input id="global-search" type="search" placeholder="Pesquisar equipamentos, salas ou professores..." autocomplete="off">
+        </form>
       </div>
       <div class="topbar__actions">
         <div class="role-switch" aria-label="Perfil de demonstração">
@@ -32,11 +38,11 @@ export const Header = ({ user, activeRoute }) => {
             <button type="button" data-role="admin" aria-pressed="${user.role === 'admin'}">Administrador</button>
           </div>
         </div>
-        <button class="icon-button notification-button" type="button" data-action="reminder" aria-label="Ver lembrete de devolução">
+        <button class="icon-button notification-button has-tooltip" type="button" data-action="reminder" aria-label="Notificações" data-tooltip="Notificações">
           ${icon('bell')}<span class="notification-dot" aria-hidden="true"></span>
         </button>
-        <button class="button button--secondary help-button" type="button" data-action="tutorial">${icon('help')}<span>Como usar</span></button>
-        <div class="topbar__user"><span class="avatar avatar--small" aria-hidden="true">${user.name.split(' ').slice(0, 2).map((part) => part[0]).join('')}</span><span><strong>${escapeHtml(user.name.split(' ')[0])}</strong><small>${user.role === 'admin' ? 'Administrador' : 'Professor'}</small></span></div>
+        <button class="button button--secondary help-button has-tooltip" type="button" data-action="tutorial" data-tooltip="Como usar">${icon('help')}<span>Como usar</span></button>
+        <div class="topbar__user"><span class="avatar avatar--small" aria-hidden="true">${user.name.split(' ').slice(0, 2).map((part) => part[0]).join('')}</span><span><strong>${escapeHtml(user.name)}</strong><small>${user.role === 'admin' ? 'Administrador' : 'Professor'}</small></span>${icon('chevronRight', { size: 16 })}</div>
       </div>
     </header>`;
 };

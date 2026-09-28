@@ -2,25 +2,41 @@ import { icon } from './Icon.js';
 import { escapeHtml } from '../utils/helpers.js';
 
 const teacherNavigation = [
-  ['dashboard', 'home', 'Início'],
-  ['new-loan', 'plus', 'Novo empréstimo'],
-  ['returns', 'return', 'Devolver'],
-  ['loans', 'laptop', 'Meus empréstimos'],
-  ['history', 'history', 'Histórico'],
-  ['problems', 'warning', 'Problemas'],
+  ['MENU PRINCIPAL', [
+    ['dashboard', 'home', 'Início'],
+  ]],
+  ['EMPRÉSTIMOS', [
+    ['new-loan', 'plus', 'Novo empréstimo'],
+    ['returns', 'return', 'Devolver'],
+    ['loans', 'laptop', 'Meus empréstimos'],
+  ]],
+  ['ACOMPANHAMENTO', [
+    ['history', 'history', 'Histórico'],
+    ['problems', 'warning', 'Problemas'],
+    ['feedback', 'feedback', 'Feedback'],
+  ]],
 ];
 
 const adminNavigation = [
-  ['dashboard', 'home', 'Início'],
-  ['loans', 'clipboard', 'Empréstimos'],
-  ['returns', 'return', 'Devoluções'],
-  ['teachers', 'users', 'Professores'],
-  ['equipment', 'laptop', 'Equipamentos'],
-  ['carts', 'cart', 'Carrinhos'],
-  ['rooms', 'room', 'Salas'],
-  ['maintenance', 'maintenance', 'Manutenção'],
-  ['history', 'history', 'Histórico geral'],
-  ['settings', 'settings', 'Configurações'],
+  ['MENU PRINCIPAL', [
+    ['dashboard', 'home', 'Início'],
+  ]],
+  ['GESTÃO', [
+    ['loans', 'clipboard', 'Empréstimos'],
+    ['returns', 'return', 'Devoluções'],
+    ['teachers', 'users', 'Professores'],
+    ['equipment', 'laptop', 'Equipamentos'],
+  ]],
+  ['ESTRUTURA', [
+    ['carts', 'cart', 'Carrinhos'],
+    ['rooms', 'room', 'Salas'],
+    ['maintenance', 'maintenance', 'Manutenção'],
+  ]],
+  ['RELATÓRIOS', [
+    ['history', 'history', 'Histórico geral'],
+    ['feedback', 'feedback', 'Feedback'],
+    ['settings', 'settings', 'Configurações'],
+  ]],
 ];
 
 export const getNavigation = (role) => role === 'admin' ? adminNavigation : teacherNavigation;
@@ -34,13 +50,16 @@ export const Sidebar = ({ user, activeRoute }) => {
         <span><strong>Empresta Aê</strong><small>Secretaria de Educação</small></span>
       </div>
       <nav class="sidebar__nav">
-        <p class="sidebar__label">Menu principal</p>
-        <ul role="list">
-          ${navigation.map(([route, iconName, label]) => `
-            <li><button class="nav-link" type="button" data-route="${route}" ${route === activeRoute ? 'aria-current="page"' : ''}>
-              ${icon(iconName)}<span>${label}</span>
-            </button></li>`).join('')}
-        </ul>
+        ${navigation.map(([group, items]) => `
+          <section class="sidebar__group">
+            <p class="sidebar__label">${group}</p>
+            <ul role="list">
+              ${items.map(([route, iconName, label]) => `
+                <li><button class="nav-link" type="button" data-route="${route}" ${route === activeRoute ? 'aria-current="page"' : ''}>
+                  ${icon(iconName)}<span>${label}</span>
+                </button></li>`).join('')}
+            </ul>
+          </section>`).join('')}
       </nav>
       <div class="sidebar__footer">
         <div class="sidebar-role-switch">

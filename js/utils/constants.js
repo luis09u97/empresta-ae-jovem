@@ -20,6 +20,7 @@ export const ROUTES = Object.freeze({
   LOANS: 'loans',
   HISTORY: 'history',
   PROBLEMS: 'problems',
+  FEEDBACK: 'feedback',
   EQUIPMENT: 'equipment',
   TEACHERS: 'teachers',
   ROOMS: 'rooms',
